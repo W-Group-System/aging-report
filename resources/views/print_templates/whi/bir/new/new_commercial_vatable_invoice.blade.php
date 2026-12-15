@@ -547,7 +547,12 @@
             //         $total += $detail->Linetotal;
             //         $vat_inclusive = $total + $total_vatable_amount;
             //     } else {
-                    $unit_price = ($detail->Linetotal) /  ($detail->Quantity) ;
+                    $quantity = (float) $detail->Quantity;
+
+                    $unit_price = $quantity != 0
+                        ? ($detail->Linetotal / $quantity)
+                        : 0;
+                    // $unit_price = ($detail->Linetotal) /  ($detail->Quantity) ;
                     $vatable_unit_price = $unit_price * 0.12;
                     $total_vatable_unit_price += $vatable_unit_price;
                     $vatable_amount = ($detail->Linetotal) * 0.12;
