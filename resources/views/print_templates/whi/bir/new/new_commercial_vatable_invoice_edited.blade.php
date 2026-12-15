@@ -548,6 +548,10 @@
                         $vat_inclusive = $total + $total_vatable_amount;
                     // }
             @endphp
+            @php
+                $withholdingTax = optional($details->first())->Witholding_tax ?? 0;
+                $vatInclusiveAfterWTax = $vat_inclusive - $withholdingTax;
+            @endphp
             <tr>
                 <?php
                 $label = str_replace('(', '<br>(', $product->Description); 
@@ -786,12 +790,16 @@
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail"></span>
+                    <span class="info-detail">
+                        @if ($withholdingTax != 0)
+                            {{ optional($details->first()->products->first())->DocCur }} {{ number_format($withholdingTax, 2) }}
+                        @endif
+                    </span>
                 </div>
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail">{{ optional($details->first()->products->first())->DocCur }} {{ number_format($vat_inclusive,2) }}</span>
+                    <span class="info-detail">{{ optional($details->first()->products->first())->DocCur }} {{ number_format($vatInclusiveAfterWTax, 2) }}</span>
                 </div>
             </div>
         </span>
