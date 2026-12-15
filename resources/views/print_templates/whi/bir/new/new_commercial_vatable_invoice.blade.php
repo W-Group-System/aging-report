@@ -532,6 +532,7 @@
                 $vat_inclusive = 0;
                 $total_vatable_amount = 0;
             @endphp
+            
             @foreach ($details as $detail)
             @php
                 $label = str_replace('(', '<br>(', $detail->U_Label_as);
@@ -555,6 +556,10 @@
                     $total += $detail->Linetotal;
                     $vat_inclusive = $total + $total_vatable_amount;
                 // }
+            @endphp
+            @php
+                $withholdingTax = $details->first()->WithholdingTax ?? 0;
+                $vatInclusiveAfterWTax = $vat_inclusive - $withholdingTax;
             @endphp
             <tr>
                 <td style="font-weight: bold">{!! $label !!}</td>
@@ -726,12 +731,16 @@
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail"></span>
+                    <span class="info-detail">
+                        @if ($withholdingTax != 0)
+                            {{ optional($details->first())->DocCur }} {{ number_format($withholdingTax, 2) }}
+                        @endif
+                    </span>
                 </div>
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail">{{ optional($details->first())->DocCur }} {{ number_format($vat_inclusive, 2) }}</span>
+                    <span class="info-detail">{{ optional($details->first())->DocCur }} {{ number_format($vatInclusiveAfterWTax, 2) }}</span>
                 </div>
             </div>
         </span>

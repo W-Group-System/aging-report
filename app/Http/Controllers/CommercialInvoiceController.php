@@ -294,6 +294,7 @@ class CommercialInvoiceController extends Controller
         $save_as_new->PaymentTermManual = $request->PaymentTermManual;
         $save_as_new->InvoiceNumber = $request->InvoiceNumber;
         $save_as_new->NoDate = $request->NoDate;
+        $save_as_new->Witholding_tax = $request->WithholdingTax;
 
         $save_as_new->save();
         foreach ($request->input('Description') as $index => $description) {
@@ -368,6 +369,7 @@ class CommercialInvoiceController extends Controller
         $update_saved_invoice->PaymentTermManual = $request->PaymentTermManual;
         $update_saved_invoice->InvoiceNumber = $request->InvoiceNumber;
         $update_saved_invoice->NoDate = $request->NoDate;
+        $update_saved_invoice->Witholding_tax = $request->WithholdingTax;
         $update_saved_invoice->update();
         foreach ($request->input('Description') as $index => $description) {
             $productId = $request->product_id[$index];
@@ -572,6 +574,12 @@ function original_print(Request $request, $invoice_number){
                         WHEN c.QryGroup16  = 'Y' THEN 'Y' 
                         ELSE 'N'
                     END As LABELAS"),
+            \DB::raw("
+                    CASE
+                        WHEN l.DocCur = 'PHP' THEN l.WTSum
+                        ELSE l.WTSumFC
+                    END AS WithholdingTax
+                "),
             \DB::raw("CASE 
                         WHEN c.QryGroup16  = 'Y' THEN 'Y' 
                         ELSE 'N'

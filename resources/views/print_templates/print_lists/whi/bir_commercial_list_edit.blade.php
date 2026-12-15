@@ -135,6 +135,19 @@
                 <button type="button" class="btn btn-primary" id="addRowButton{{ $detail->DocEntry }}" >Add Row</button>
             </div>
             <div class="row">
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label>Withholding Tax</label>
+                        <input
+                            name="WithholdingTax"
+                            class="form-control"
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            value="{{ optional(collect($detail->dln1)->first()->oinvWhi)->WTSum ?? 0 }}"
+                        >
+                    </div>
+                </div>
                 <div class="col-md-6">
                     <label for="">Remarks</label>
                     <textarea name="Remarks" class="form-control" rows="10">
