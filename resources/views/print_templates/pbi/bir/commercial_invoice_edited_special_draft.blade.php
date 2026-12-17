@@ -637,7 +637,7 @@
                         @endif
                     </div>
                     {{-- <span>{{ $initial }} {{ $lastName }}</span> <br> <br> --}}
-                    <span>L. Crispin</span> <br> <br>
+                    <span>{{ substr(auth()->user()->name, 0, 1) }}. {{ last(explode(' ', auth()->user()->name)) }}</span> <br> <br>
                     Checked by <br> <br>
                     <span></span> <br> <br></td>
                   <td class=""></td>
