@@ -641,6 +641,10 @@
                 $total += $detail->Linetotal;
             }
         @endphp
+        @php
+                $withholdingTax = $details->first()->WithholdingTax ?? 0;
+                $vatInclusiveAfterWTax = $total - $withholdingTax;
+         @endphp
         <div class="new-col-left" style="margin-top: 77px; font-size:16px; height:80px">
             <div class="info-row">
                 <span class="info-name"></span>
@@ -695,7 +699,7 @@
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail">{{ optional($details->first())->DocCur }} {{ number_format($total, 2) }}</span>
+                    <span class="info-detail">{{ optional($details->first())->DocCur }} {{ number_format($vatInclusiveAfterWTax, 2) }}</span>
                 </div>
             </div>
         </span>
