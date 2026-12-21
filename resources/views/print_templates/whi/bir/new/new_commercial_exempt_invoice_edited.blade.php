@@ -527,6 +527,10 @@
             @php
                   $total += $product->Amount;
             @endphp
+            @php
+                $withholdingTax = $details->first()->WithholdingTax ?? 0;
+                $vatInclusiveAfterWTax = $total - $withholdingTax;
+            @endphp
             <tr>
                 <?php
                 $label = str_replace('(', '<br>(', $product->Description); 
@@ -722,7 +726,7 @@
             </div>
             <div class="info-row">
                 <span class="info-name"></span>
-                <span class="info-detail">{{ optional($details->first()->products->first())->DocCur }} {{ number_format($total, 2) }}</span>
+                <span class="info-detail">{{ optional($details->first()->products->first())->DocCur }}  {{ number_format($vatInclusiveAfterWTax, 2) }}</span>
             </div>
         </div>
     </div>
