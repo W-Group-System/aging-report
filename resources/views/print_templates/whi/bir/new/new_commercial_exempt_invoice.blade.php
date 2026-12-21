@@ -694,7 +694,7 @@
                 <div class="info-row">
                     <span class="info-name"></span>
                     <span class="info-colon"></span>
-                    <span class="info-detail"></span>
+                    <span class="info-detail">{{ optional($details->first())->DocCur }} {{ number_format($withholdingTax, 2) }}</span>
                 </div>
                 <div class="info-row">
                     <span class="info-name"></span>
